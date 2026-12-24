@@ -1,0 +1,15 @@
+# Third-party and generated assets
+vendor/
+/package-lock.json
+/frontend/src/output.css
+/frontend/panel/*/css/main.css
+*.css.map
+
+# Local data and media
+/.git/
+/backend/public/
+/frontend/images/
+/frontend/font/
+/frontend/panel/*/fonts/
+/frontend/panel/*/img/
+/graphify-out/

@@ -50,3 +50,16 @@ The API defaults to port 4000, and the development site listens on port 5500. If
 | `npm run start:api` | Starts the API without Nodemon. |
 
 To restore a local catalog, connect the API to the restored database and place the corresponding course and article media under `backend/public/courses/covers/`. Environment settings, database dumps, and uploaded files are local to the deployment.
+
+## Local code index
+
+[AGENTS.md](AGENTS.md) describes the repository entry points and verification workflow for contributors and coding agents. To install Graphify with [uv](https://docs.astral.sh/uv/) and build the local code index, run these commands from the repository root.
+
+```sh
+uv tool install graphifyy==0.9.106
+graphify extract . --code-only --max-workers 2
+graphify cluster-only . --no-label
+graphify query "courses routes controllers" --budget 1200
+```
+
+Rerun extraction after source changes and rerun clustering to refresh the report. The structural index runs locally without an API key. The commands write `graphify-out/graph.json` and `graphify-out/GRAPH_REPORT.md`. The output is Git-ignored, and [`.graphifyignore`](.graphifyignore) filters vendor files, generated assets, and local media from the scan.
