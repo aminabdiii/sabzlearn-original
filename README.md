@@ -18,7 +18,6 @@ The links assume the local services are running. Course and article listings use
 ```text
 backend/                Express API and Mongoose models
 frontend/               Static pages, admin panel, and Tailwind build
-legacy/backend-v0.3.0/  Archived backend with its own lockfile
 package-lock.json       Dependency lockfile for both active workspaces
 ```
 
