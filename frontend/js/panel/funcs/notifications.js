@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '../../config.js';
 import { getToken } from '../../funcs/utils.js';
 
 const seenNotificationHandle = function (notifications) {
@@ -35,7 +36,7 @@ const seenNotificationHandle = function (notifications) {
          e.target.innerHTML = 'اوکی';
 
          homeNotificationModalItem[i].remove();
-         fetch(`http://localhost:4000/v1/notifications/see/${notifications[i]._id}`, {
+         fetch(`${API_ORIGIN}/v1/notifications/see/${notifications[i]._id}`, {
             method: 'PUT',
             headers: {
                Authorization: `Bearer ${getToken()}`,

@@ -1,6 +1,7 @@
+import { API_ORIGIN } from '../../config.js';
 import { getToken } from '../.././funcs/utils.js';
 const getAdminInfos = async function () {
-   const res = await fetch('http://localhost:4000/v1/auth/me', {
+   const res = await fetch(`${API_ORIGIN}/v1/auth/me`, {
       method: 'GET',
       headers: {
          Authorization: `Bearer ${getToken()}`,

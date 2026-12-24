@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '../../config.js';
 import { getToken, sweetAlert } from '../../funcs/utils.js';
 
 let freeOrNotFree = 1;
@@ -8,7 +9,7 @@ const getAndShowAllCourseSession = async function () {
    const courseSessionsList = document.querySelector('.table tbody');
    courseSessionsList.innerHTML = '';
 
-   const res = await fetch('http://localhost:4000/v1/courses/sessions', {
+   const res = await fetch(`${API_ORIGIN}/v1/courses/sessions`, {
       method: 'GET',
    });
    const sessions = await res.json();
@@ -49,7 +50,7 @@ const prepaleCreateSession = async function () {
    free.addEventListener('change', e => (freeOrNotFree = e.target.value));
    notFree.addEventListener('change', e => (freeOrNotFree = e.target.value));
 
-   const res = await fetch('http://localhost:4000/v1/courses', {
+   const res = await fetch(`${API_ORIGIN}/v1/courses`, {
       method: 'GET',
    });
    const courses = await res.json();
@@ -78,7 +79,7 @@ const createSession = async function () {
    formData.append('time', timeSessionInput.value.trim());
    formData.append('free', freeOrNotFree);
 
-   const res = await fetch(`http://localhost:4000/v1/courses/${courseID}/sessions`, {
+   const res = await fetch(`${API_ORIGIN}/v1/courses/${courseID}/sessions`, {
       method: 'POST',
       headers: {
          Authorization: `Bearer ${getToken()}`,
@@ -124,7 +125,7 @@ const deleteSession = function (sessionID) {
       dangerMode: true,
    }).then(async result => {
       if (result) {
-         const res = await fetch(`http://localhost:4000/v1/courses/sessions/${sessionID}`, {
+         const res = await fetch(`${API_ORIGIN}/v1/courses/sessions/${sessionID}`, {
             method: 'DELETE',
             headers: {
                Authorization: `Bearer ${getToken()}`,

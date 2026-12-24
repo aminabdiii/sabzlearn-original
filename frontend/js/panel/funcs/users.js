@@ -1,9 +1,10 @@
+import { API_ORIGIN } from '../../config.js';
 import { getToken, sweetAlert } from '../../funcs/utils.js';
 
 const usersList = document.querySelector('.table tbody');
 const getAndShowAllUsers = async function () {
    usersList.innerHTML = '';
-   const res = await fetch('http://localhost:4000/v1/users', {
+   const res = await fetch(`${API_ORIGIN}/v1/users`, {
       method: 'GET',
       headers: {
          Authorization: `Bearer ${getToken()}`,
@@ -65,7 +66,7 @@ usersList.addEventListener('click', function (e) {
       dangerMode: true,
    }).then(async value => {
       if (value) {
-         const res = await fetch(`http://localhost:4000/v1/users/${userInfoID}`, {
+         const res = await fetch(`${API_ORIGIN}/v1/users/${userInfoID}`, {
             method: 'DELETE',
             headers: {
                Authorization: `Bearer ${getToken()}`,
@@ -106,7 +107,7 @@ usersList.addEventListener('click', function (e) {
       dangerMode: true,
    }).then(async value => {
       if (value) {
-         const res = await fetch(`http://localhost:4000/v1/users/ban/${userInfoID}`, {
+         const res = await fetch(`${API_ORIGIN}/v1/users/ban/${userInfoID}`, {
             method: 'PUT',
             headers: {
                Authorization: `Bearer ${getToken()}`,
@@ -137,7 +138,7 @@ const signInUserInPanel = function () {
       confirmPassword: passwordInput.value.trim(),
    };
 
-   fetch(`http://localhost:4000/v1/auth/register`, {
+   fetch(`${API_ORIGIN}/v1/auth/register`, {
       method: 'POST',
       headers: {
          'Content-Type': 'application/json',
@@ -181,7 +182,7 @@ const changeRole = function (userID) {
                   role: role,
                   id: userID,
                };
-               const res = await fetch('http://localhost:4000/v1/users/role', {
+               const res = await fetch(`${API_ORIGIN}/v1/users/role`, {
                   method: 'PUT',
                   headers: {
                      Authorization: `Bearer ${getToken()}`,

@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '../config.js';
 import { sweetAlert, setIntoLocalStorage, getToken } from './utils.js';
 const register = function () {
    const nameInput = document.querySelector('#nameInput');
@@ -15,7 +16,7 @@ const register = function () {
       confirmPassword: passwordInput.value.trim(),
    };
 
-   fetch(`http://localhost:4000/v1/auth/register`, {
+   fetch(`${API_ORIGIN}/v1/auth/register`, {
       method: 'POST',
       headers: {
          'Content-Type': 'application/json',
@@ -59,7 +60,7 @@ const login = function () {
       password: loginInputPassword.value.trim(),
    };
 
-   fetch(`http://localhost:4000/v1/auth/login`, {
+   fetch(`${API_ORIGIN}/v1/auth/login`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(loginBodyInfos),
@@ -93,7 +94,7 @@ const getMe = async function () {
    const token = getToken();
    if (!token) return;
 
-   const res = await fetch(`http://localhost:4000/v1/auth/me`, {
+   const res = await fetch(`${API_ORIGIN}/v1/auth/me`, {
       headers: {
          Authorization: `Bearer ${token}`,
       },

@@ -1,10 +1,11 @@
+import { API_ORIGIN } from '../../config.js';
 import { getToken, sweetAlert } from '../../funcs/utils.js';
 
 const getAndShowAllArticles = async function () {
    const listArticlesWrapper = document.querySelector('.table tbody');
    listArticlesWrapper.innerHTML = '';
 
-   const res = await fetch('http://localhost:4000/v1/articles', {
+   const res = await fetch(`${API_ORIGIN}/v1/articles`, {
       method: 'GET',
       headers: {
          Authorization: `Bearer ${getToken()}`,
@@ -55,7 +56,7 @@ const prepareCreateNewArticle = async function () {
          console.error(error);
       });
 
-   const res = await fetch('http://localhost:4000/v1/category', {
+   const res = await fetch(`${API_ORIGIN}/v1/category`, {
       method: 'GET',
    });
    const categories = await res.json();
@@ -86,7 +87,7 @@ const createArticle = async function () {
    formData.append('shortName', artilceShortNameInput.value.trim());
    formData.append('categoryID', categoryID);
 
-   const res = await fetch('http://localhost:4000/v1/articles', {
+   const res = await fetch(`${API_ORIGIN}/v1/articles`, {
       method: 'POST',
       headers: {
          Authorization: `Bearer ${getToken()}`,
@@ -121,7 +122,7 @@ const draftArticle = async function () {
    formData.append('shortName', artilceShortNameInput.value.trim());
    formData.append('categoryID', categoryID);
 
-   const res = await fetch('http://localhost:4000/v1/articles/draft', {
+   const res = await fetch(`${API_ORIGIN}/v1/articles/draft`, {
       method: 'POST',
       headers: {
          Authorization: `Bearer ${getToken()}`,
@@ -161,7 +162,7 @@ const removeArtilce = function (artilceId) {
       dangerMode: true,
    }).then(async result => {
       if (result) {
-         const res = await fetch(`http://localhost:4000/v1/articles/${artilceId}`, {
+         const res = await fetch(`${API_ORIGIN}/v1/articles/${artilceId}`, {
             method: 'DELETE',
             headers: {
                Authorization: `Bearer ${getToken()}`,

@@ -4,7 +4,12 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "build": "npx tailwindcss -i ./src/input.css -o ./src/output.css --watch"
+    "prepare:assets": "node scripts/prepare-assets.cjs",
+    "prebuild": "npm run prepare:assets",
+    "build": "tailwindcss -i ./src/input.css -o ./src/output.css",
+    "predev": "npm run build",
+    "dev": "python3 -m http.server --bind 127.0.0.1 ${WEB_PORT:-5500}",
+    "watch:css": "npm run build -- --watch"
   },
   "author": "",
   "license": "ISC",

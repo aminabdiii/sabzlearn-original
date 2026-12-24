@@ -1,9 +1,10 @@
+import { API_ORIGIN } from '../../config.js';
 import { getToken, sweetAlert } from '../../funcs/utils.js';
 
 const getAndShowAllDiscount = async function () {
    const listDiscountInfosWrapper = document.querySelector('.table tbody');
    listDiscountInfosWrapper.innerHTML = '';
-   const res = await fetch('http://localhost:4000/v1/offs', {
+   const res = await fetch(`${API_ORIGIN}/v1/offs`, {
       method: 'GET',
       headers: {
          Authorization: `Bearer ${getToken()}`,
@@ -41,7 +42,7 @@ let courseID = '';
 const prepareCreateDiscountCode = async function () {
    const selectCourseContainerElem = document.querySelector('#select-course');
 
-   const res = await fetch('http://localhost:4000/v1/courses', {
+   const res = await fetch(`${API_ORIGIN}/v1/courses`, {
       method: 'GET',
    });
    const courses = await res.json();
@@ -73,7 +74,7 @@ const createDiscountCode = async function () {
       max: maxUses.value.trim(),
    };
 
-   const res = await fetch(`http://localhost:4000/v1/offs`, {
+   const res = await fetch(`${API_ORIGIN}/v1/offs`, {
       method: 'POST',
       headers: {
          Authorization: `Bearer ${getToken()}`,
@@ -108,7 +109,7 @@ const removeDiscountCode = function (discountID) {
       dangerMode: true,
    }).then(async result => {
       if (result) {
-         const res = await fetch(`http://localhost:4000/v1/offs/${discountID}`, {
+         const res = await fetch(`${API_ORIGIN}/v1/offs/${discountID}`, {
             method: 'DELETE',
             headers: {
                Authorization: `Bearer ${getToken()}`,

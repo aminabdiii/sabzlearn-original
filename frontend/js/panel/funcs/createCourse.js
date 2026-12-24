@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '../../config.js';
 import { getToken, sweetAlert } from '../../funcs/utils.js';
 
 let categoryID = 0;
@@ -10,7 +11,7 @@ const prepaleNewCourses = async function () {
    const stateStart = document.querySelector('#state-start');
    const courseImage = document.querySelector('#course-image');
 
-   const res = await fetch('http://localhost:4000/v1/category', { method: 'GET' });
+   const res = await fetch(`${API_ORIGIN}/v1/category`, { method: 'GET' });
    const categories = await res.json();
    console.log(categories);
 
@@ -50,7 +51,7 @@ const createNewCourse = async function () {
    formData.append('status', status);
    formData.append('cover', courseCover);
 
-   const res = await fetch('http://localhost:4000/v1/courses', {
+   const res = await fetch(`${API_ORIGIN}/v1/courses`, {
       method: 'POST',
       headers: {
          Authorization: `Bearer ${getToken()}`,
