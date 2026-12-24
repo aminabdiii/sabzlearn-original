@@ -1,5 +1,6 @@
 import { API_ORIGIN } from '../../config.js';
 import { getToken, sweetAlert } from '../../funcs/utils.js';
+import { bindEditButton, escapeText } from './editDialog.js';
 
 const usersList = document.querySelector('.table tbody');
 const getAndShowAllUsers = async function () {
@@ -21,13 +22,13 @@ const getAndShowAllUsers = async function () {
          `
          <tr data-userID="${user._id}">
             <td>${index + 1}</td>
-            <td>${user.name}</td>
-            <td>${user.phone}</td>
-            <td>${user.email}</td>
-            <td>${user.username}</td>
+            <td>${escapeText(user.name)}</td>
+            <td>${escapeText(user.phone)}</td>
+            <td>${escapeText(user.email)}</td>
+            <td>${escapeText(user.username)}</td>
             <td class="${userRole ? 'font-bold' : ''}">${userRole ? 'ادمین' : 'کاربر عادی'}</td>
             <td>
-               <button type="button" class="btn btn-primary edit-btn">ویرایش</button>
+               <button type="button" class="btn btn-primary edit-btn" data-edit>ویرایش</button>
             </td>
             <td>
                <button type="button" onclick="changeRole('${user._id}')"
@@ -44,6 +45,19 @@ const getAndShowAllUsers = async function () {
          </tr>
          `
       );
+      bindEditButton(usersList.lastElementChild, () => ({
+         title: 'ویرایش کاربر',
+         path: `users/${user._id}`,
+         refresh: getAndShowAllUsers,
+         fields: [
+            { name: 'name', label: 'نام و نام خانوادگی', value: user.name, minlength: 3, maxlength: 40, required: '' },
+            { name: 'username', label: 'نام کاربری', value: user.username, required: '' },
+            { name: 'phone', label: 'شماره همراه', value: user.phone, type: 'tel', required: '' },
+            { name: 'email', label: 'ایمیل', value: user.email, type: 'email', required: '' },
+            { name: 'password', label: 'رمز عبور جدید (اختیاری)', type: 'password', minlength: 8,
+               autocomplete: 'new-password' },
+         ],
+      }));
    });
 };
 //? Handle remove user

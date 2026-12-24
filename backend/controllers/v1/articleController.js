@@ -2,6 +2,8 @@ const fs = require("fs");
 const path = require("path");
 
 const articleModel = require("../../models/article");
+const { updateArticleValidator } = require("../../validators/v1/article");
+const { updateWithMedia } = require("../../util/editMedia");
 
 exports.create = async (req, res, next) => {
   try {
@@ -33,6 +35,26 @@ exports.create = async (req, res, next) => {
 
     return res.status(201).json(populatedArticle);
   } catch (error) {
+    next(error);
+  }
+};
+
+exports.update = async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    const { title, description, body, shortName, categoryID, publish, cover } =
+      await updateArticleValidator.validate({ ...req.body, id, cover: req.file }, { abortEarly: false }).catch(error => {
+        error.statusCode = 400;
+        throw error;
+      });
+
+    const article = await updateWithMedia(
+      articleModel, id, { title, description, body, shortName, categoryID, publish }, "cover", cover
+    );
+    if (!article) return res.status(404).json({ message: "Article Not Found!" });
+    return res.json(await article.populate("creator", "-password"));
+  } catch (error) {
+    if (error.code === 11000) return res.status(409).json({ message: "نام کوتاه مقاله تکراری است." });
     next(error);
   }
 };

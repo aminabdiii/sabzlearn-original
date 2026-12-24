@@ -1,5 +1,6 @@
 import { API_ORIGIN } from '../../config.js';
 import { getToken, sweetAlert } from '../../funcs/utils.js';
+import { bindEditButton, escapeText } from './editDialog.js';
 
 const getAndShowAllCategory = async function () {
    const categoriesWrapper = document.querySelector('.table tbody');
@@ -16,10 +17,10 @@ const getAndShowAllCategory = async function () {
          `
          <tr>
             <td>${index + 1}</td>
-            <td>${category.title}</td>
-            <td><a href="#">${category.name}</a></td>
+            <td>${escapeText(category.title)}</td>
+            <td><a href="#">${escapeText(category.name)}</a></td>
             <td>
-               <button type="button" class="btn btn-primary edit-btn">ویرایش</button>
+               <button type="button" class="btn btn-primary edit-btn" data-edit>ویرایش</button>
             </td>
             <td>
                <button type="button" class="btn btn-danger delete-btn" data-delete-btn="1" onclick="removeCategory('${
@@ -29,6 +30,15 @@ const getAndShowAllCategory = async function () {
          </tr>
          `
       );
+      bindEditButton(categoriesWrapper.lastElementChild, () => ({
+         title: 'ویرایش دسته‌بندی',
+         path: `category/${category._id}`,
+         refresh: getAndShowAllCategory,
+         fields: [
+            { name: 'title', label: 'عنوان دسته‌بندی', value: category.title, required: '' },
+            { name: 'name', label: 'نام کوتاه', value: category.name, required: '' },
+         ],
+      }));
    });
 };
 

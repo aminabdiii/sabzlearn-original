@@ -48,6 +48,36 @@ exports.getAll = async (req, res, next) => {
   }
 };
 
+exports.update = async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    const { code, percent, course, max } = await offModel.createValidation(req.body).catch(error => {
+      error.statusCode = 400;
+      throw error;
+    });
+    if (!/^[0-9a-f]{24}$/i.test(id) || !/^[0-9a-f]{24}$/i.test(course) || !Number.isInteger(max)) {
+      return res.status(400).json({ message: "شناسه یا تعداد دفعات استفاده معتبر نیست." });
+    }
+    if (!(await courseModel.exists({ _id: course }))) {
+      return res.status(404).json({ message: "دوره پیدا نشد." });
+    }
+
+    const off = await offModel.findOneAndUpdate(
+      { _id: id, uses: { $lte: max } },
+      { code: code.trim(), percent, course, max },
+      { new: true, runValidators: true }
+    );
+    if (off) return res.json(off);
+    if (await offModel.exists({ _id: id })) {
+      return res.status(409).json({ message: "حداکثر دفعات استفاده از تعداد استفاده‌شده کمتر است." });
+    }
+    return res.status(404).json({ message: "کد تخفیف پیدا نشد." });
+  } catch (error) {
+    if (error.name === "ValidationError") error.statusCode = 400;
+    next(error);
+  }
+};
+
 exports.getOne = async (req, res, next) => {
   try {
     const { code } = req.params;
@@ -57,21 +87,15 @@ exports.getOne = async (req, res, next) => {
       throw err;
     });
 
-    const off = await offModel.findOne({ code, course }).lean();
-
-    if (!off) {
-      return res.status(404).json({ message: "Code is not valid" });
-    } else if (off.max === off.uses) {
+    const off = await offModel.findOneAndUpdate(
+      { code, course, $expr: { $lt: ["$uses", "$max"] } },
+      { $inc: { uses: 1 } }
+    ).lean();
+    if (off) return res.json(off);
+    if (await offModel.exists({ code, course })) {
       return res.status(409).json({ message: "This code already used." });
-    } else {
-      await offModel.findOneAndUpdate(
-        { code, course },
-        {
-          uses: off.uses + 1,
-        }
-      );
-      return res.json(off);
     }
+    return res.status(404).json({ message: "Code is not valid" });
   } catch (error) {
     next(error);
   }

@@ -3,6 +3,7 @@ const multer = require('multer');
 
 const courseController = require('../../controllers/v1/course');
 const multerStorage = require('../../util/multerStorage');
+const { editCover, editVideo } = require('../../util/editMedia');
 const authenticatedMiddleware = require('../../middlewares/authenticated');
 const isAdminMiddleware = require('../../middlewares/isAdmin');
 const loginUser = require('../../middlewares/loginUser');
@@ -29,9 +30,9 @@ router
    .route('/:id')
    .delete(authenticatedMiddleware, isAdminMiddleware, courseController.remove)
    .put(
-      multer({ storage: multerStorage, limits: { fileSize: 1000000000 } }).single('cover'),
       authenticatedMiddleware,
       isAdminMiddleware,
+      editCover,
       courseController.update
    );
 
@@ -48,6 +49,7 @@ router.route('/sessions').get(courseController.getAllSessions);
 
 router
    .route('/sessions/:id')
+   .put(authenticatedMiddleware, isAdminMiddleware, editVideo, courseController.updateSession)
    .delete(authenticatedMiddleware, isAdminMiddleware, courseController.removeSession);
 
 router.route('/related/:shortName').get(courseController.getRelated);

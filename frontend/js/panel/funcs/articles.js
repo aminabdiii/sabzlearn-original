@@ -1,5 +1,6 @@
 import { API_ORIGIN } from '../../config.js';
 import { getToken, sweetAlert } from '../../funcs/utils.js';
+import { bindEditButton, escapeText, getEditOptions } from './editDialog.js';
 
 const getAndShowAllArticles = async function () {
    const listArticlesWrapper = document.querySelector('.table tbody');
@@ -20,12 +21,12 @@ const getAndShowAllArticles = async function () {
          `
          <tr>
             <td>${index + 1}</td>
-            <td>${article.title}</td>
+            <td>${escapeText(article.title)}</td>
             <td>${article.createdAt.slice(0, 10)}</td>
-            <td>${article.creator.name}</td>
+            <td>${escapeText(article.creator?.name)}</td>
             <td>${article.publish ? 'منتشر شده' : 'پیش نویس'}</td>
             <td>
-               <button type="button" class="btn btn-primary edit-btn">ویرایش</button>
+               <button type="button" class="btn btn-primary edit-btn" data-edit>ویرایش</button>
             </td>
             <td>
                <button type="button" class="btn btn-danger delete-btn" onclick="removeArtilce('${
@@ -35,6 +36,23 @@ const getAndShowAllArticles = async function () {
          </tr>
          `
       );
+      bindEditButton(listArticlesWrapper.lastElementChild, async () => ({
+         title: 'ویرایش مقاله',
+         path: `articles/${article._id}`,
+         multipart: true,
+         refresh: getAndShowAllArticles,
+         fields: [
+            { name: 'title', label: 'عنوان مقاله', value: article.title, required: '' },
+            { name: 'shortName', label: 'نام کوتاه', value: article.shortName, required: '' },
+            { name: 'description', label: 'توضیحات', value: article.description, type: 'textarea', required: '' },
+            { name: 'body', label: 'متن مقاله', value: article.body, type: 'richtext' },
+            { name: 'categoryID', label: 'دسته‌بندی', value: article.categoryID, required: '',
+               options: await getEditOptions('category', 'title') },
+            { name: 'publish', label: 'وضعیت انتشار', value: article.publish, required: '',
+               options: [[0, 'پیش‌نویس'], [1, 'منتشر شده']] },
+            { name: 'cover', label: 'تصویر جایگزین (اختیاری)', type: 'file', accept: 'image/jpeg,image/png,image/webp' },
+         ],
+      }));
    });
 };
 

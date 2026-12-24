@@ -17,6 +17,7 @@ router.route("/:code").post(authenticatedMiddleware, controller.getOne);
 
 router
   .route("/:id")
+  .put(authenticatedMiddleware, isAdminMiddleware, controller.update)
   .delete(authenticatedMiddleware, isAdminMiddleware, controller.remove);
 
 module.exports = router;
