@@ -1,9 +1,10 @@
+import { API_ORIGIN } from '../../config.js';
 import { getToken, sweetAlert } from '../../funcs/utils.js';
 
 const getAndShowAllComments = async function () {
    const listTableComment = document.querySelector('.table tbody');
    listTableComment.innerHTML = '';
-   const res = await fetch('http://localhost:4000/v1/comments', {
+   const res = await fetch(`${API_ORIGIN}/v1/comments`, {
       method: 'GET',
    });
    const comments = await res.json();
@@ -58,7 +59,7 @@ const acceptComment = async function (commentID) {
       dangerMode: true,
    }).then(async result => {
       if (result) {
-         const res = await fetch(`http://localhost:4000/v1/comments/accept/${commentID}`, {
+         const res = await fetch(`${API_ORIGIN}/v1/comments/accept/${commentID}`, {
             method: 'PUT',
             headers: {
                Authorization: `Bearer ${getToken()}`,
@@ -87,7 +88,7 @@ const rejectComment = async function (commentID) {
       dangerMode: true,
    }).then(async result => {
       if (result) {
-         const res = await fetch(`http://localhost:4000/v1/comments/reject/${commentID}`, {
+         const res = await fetch(`${API_ORIGIN}/v1/comments/reject/${commentID}`, {
             method: 'PUT',
             headers: {
                Authorization: `Bearer ${getToken()}`,
@@ -115,7 +116,7 @@ const answerTheComment = function (commentID) {
       buttons: 'ثبت پاسخ',
    }).then(async body => {
       if (body) {
-         const res = await fetch(`http://localhost:4000/v1/comments/answer/${commentID}`, {
+         const res = await fetch(`${API_ORIGIN}/v1/comments/answer/${commentID}`, {
             method: 'POST',
             headers: {
                Authorization: `Bearer ${getToken()}`,
@@ -146,7 +147,7 @@ const removeComment = function (commentID) {
       dangerMode: true,
    }).then(async result => {
       if (result) {
-         const res = await fetch(`http://localhost:4000/v1/comments/${commentID}`, {
+         const res = await fetch(`${API_ORIGIN}/v1/comments/${commentID}`, {
             method: 'DELETE',
             headers: {
                Authorization: `Bearer ${getToken()}`,

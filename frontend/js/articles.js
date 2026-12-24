@@ -1,3 +1,4 @@
+import { API_ORIGIN } from './config.js';
 import { getAndShowAllArticles, paginateItems } from './funcs/shared.js';
 import { getUrlParam } from './funcs/utils.js';
 
@@ -30,7 +31,7 @@ window.addEventListener('load', function () {
          <div class="bg-white rounded-lg overflow-hidden flex flex-col justify-between h-full">
                <a href="blog.html?name=${encodeURIComponent(article.shortName)}">
                    <div class="relative w-full h-[168px]">
-                       <img src="http://localhost:4000/courses/covers/${article.cover}" class="w-full h-full" alt="${article.title}" />
+                       <img src="${API_ORIGIN}/courses/covers/${article.cover}" class="w-full h-full" alt="${article.title}" />
                        <div class="absolute top-0 right-0 w-full blogGradient h-full"></div>
                    </div>
                </a>

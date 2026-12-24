@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '../../config.js';
 import { getToken, sweetAlert } from '../../funcs/utils.js';
 
 const setCampaign = async function () {
@@ -7,7 +8,7 @@ const setCampaign = async function () {
       discount: campaignPercentInput.value.trim(),
    };
 
-   const res = await fetch('http://localhost:4000/v1/offs/all', {
+   const res = await fetch(`${API_ORIGIN}/v1/offs/all`, {
       method: 'POST',
       headers: {
          Authorization: `Bearer ${getToken()}`,

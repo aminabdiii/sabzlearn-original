@@ -1,10 +1,11 @@
+import { API_ORIGIN } from '../../config.js';
 import { getToken } from '../../funcs/utils.js';
 
 const getAndShowAdminPageInfos = async function () {
    const adminPanelInfosWrapper = document.querySelector('#adminPanelInfosWrapper');
    const lastUserListElem = document.querySelector('.table tbody');
    adminPanelInfosWrapper.innerHTML = '';
-   const res = await fetch('http://localhost:4000/v1/infos/p-admin', {
+   const res = await fetch(`${API_ORIGIN}/v1/infos/p-admin`, {
       method: 'GET',
       headers: {
          Authorization: `Bearer ${getToken()}`,

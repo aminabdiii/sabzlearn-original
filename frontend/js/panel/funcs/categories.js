@@ -1,10 +1,11 @@
+import { API_ORIGIN } from '../../config.js';
 import { getToken, sweetAlert } from '../../funcs/utils.js';
 
 const getAndShowAllCategory = async function () {
    const categoriesWrapper = document.querySelector('.table tbody');
    categoriesWrapper.innerHTML = '';
 
-   const res = await fetch('http://localhost:4000/v1/category', {
+   const res = await fetch(`${API_ORIGIN}/v1/category`, {
       method: 'GET',
    });
    const data = await res.json();
@@ -46,7 +47,7 @@ const removeCategory = async function (categoryId) {
       dangerMode: true,
    }).then(async result => {
       if (result) {
-         const res = await fetch(`http://localhost:4000/v1/category/${categoryId}`, {
+         const res = await fetch(`${API_ORIGIN}/v1/category/${categoryId}`, {
             method: 'DELETE',
             headers: {
                Authorization: `Bearer ${getToken()}`,
@@ -70,7 +71,7 @@ const createCategory = async function () {
       name: nameInput.value.trim(),
    };
 
-   const res = await fetch('http://localhost:4000/v1/category', {
+   const res = await fetch(`${API_ORIGIN}/v1/category`, {
       method: 'POST',
       headers: {
          Authorization: `Bearer ${getToken()}`,

@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '../../config.js';
 import { getToken, sweetAlert } from './../../funcs/utils.js';
 
 let parentMenuID = undefined;
@@ -5,7 +6,7 @@ let parentMenuID = undefined;
 const getAndShowAllMenus = async function () {
    const containerMenus = document.querySelector('.table tbody');
 
-   const res = await fetch('http://localhost:4000/v1/menus/all', {
+   const res = await fetch(`${API_ORIGIN}/v1/menus/all`, {
       method: 'GET',
    });
    const data = await res.json();
@@ -37,7 +38,7 @@ const getAndShowAllMenus = async function () {
 const prepareCreateMenus = async function () {
    const selectParentMenu = document.querySelector('#selectParentMenu');
 
-   const res = await fetch('http://localhost:4000/v1/menus', {
+   const res = await fetch(`${API_ORIGIN}/v1/menus`, {
       method: 'GET',
    });
    const data = await res.json();
@@ -67,7 +68,7 @@ const createMenu = async function () {
    };
 
    console.log(JSON.stringify(reqBodyCreateMenu));
-   const res = await fetch('http://localhost:4000/v1/menus', {
+   const res = await fetch(`${API_ORIGIN}/v1/menus`, {
       method: 'POST',
       headers: {
          'Content-Type': 'application/json',
@@ -110,7 +111,7 @@ table.addEventListener('click', function (e) {
       dangerMode: true,
    }).then(value => {
       if (value) {
-         fetch(`http://localhost:4000/v1/menus/${parentEvent.getAttribute('data-id')}`, {
+         fetch(`${API_ORIGIN}/v1/menus/${parentEvent.getAttribute('data-id')}`, {
             method: 'DELETE',
             headers: {
                Authorization: `Bearer ${getToken()}`,

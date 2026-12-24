@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '../config.js';
 import { getMe } from './auth.js';
 import { isLogin, getUrlParam, getToken, sweetAlert } from './utils.js';
 
@@ -33,7 +34,7 @@ const renderTopbarMenus = async function () {
    const topbarList = document.querySelector('#topbarList');
    topbarList.innerHTML = '';
 
-   const res = await fetch('http://localhost:4000/v1/menus/topbar', {
+   const res = await fetch(`${API_ORIGIN}/v1/menus/topbar`, {
       method: 'GET',
    });
    const topbarMenus = await res.json();
@@ -50,7 +51,7 @@ const getAndShowLastCourses = async function () {
    const coursesContainer = document.querySelector('#coursesContainer');
    coursesContainer.innerHTML = '';
 
-   const res = await fetch('http://localhost:4000/v1/courses', {
+   const res = await fetch(`${API_ORIGIN}/v1/courses`, {
       method: 'GET',
    });
    const courses = await res.json();
@@ -63,7 +64,7 @@ const getAndShowLastCourses = async function () {
                    <a href="course.html?name=${encodeURIComponent(course.shortName)}" class="block w-full">
                        <div class="w-full">
                            <img
-                               src="http://localhost:4000/courses/covers/${course.cover}"
+                               src="${API_ORIGIN}/courses/covers/${course.cover}"
                                alt="${course.name}"
                                class="rounded-b-2xl w-[299px] h-[168.188px]"
                            />
@@ -138,7 +139,7 @@ const getAndShowLastCourses = async function () {
 const getAndShowPopularCourses = async function () {
    const containerPopularCourses = document.querySelector('#containerPopularCourses');
    containerPopularCourses.innerHTML = '';
-   const res = await fetch('http://localhost:4000/v1/courses/popular', {
+   const res = await fetch(`${API_ORIGIN}/v1/courses/popular`, {
       method: 'GET',
    });
    const popularCoursesData = await res.json();
@@ -154,7 +155,7 @@ const getAndShowPopularCourses = async function () {
           <a href="course.html?name=${course.shortName}" class="block w-full">
               <div class="w-full">
                   <img
-                      src="http://localhost:4000/courses/covers/${course.cover}"
+                      src="${API_ORIGIN}/courses/covers/${course.cover}"
                       alt="${course.name}"
                       class="rounded-b-2xl w-[299px] h-[168.188px]"
                   />
@@ -226,7 +227,7 @@ const getAndShowPresaleCourses = async function () {
    const containerPresaleCourses = document.querySelector('#containerPresaleCourses');
    containerPresaleCourses.innerHTML = '';
 
-   const res = await fetch('http://localhost:4000/v1/courses/presell', {
+   const res = await fetch(`${API_ORIGIN}/v1/courses/presell`, {
       method: 'GET',
    });
    const presaleCourses = await res.json();
@@ -240,7 +241,7 @@ const getAndShowPresaleCourses = async function () {
           <a href="course.html?name=${course.shortName}" class="block w-full">
               <div class="w-full">
                   <img
-                      src="http://localhost:4000/courses/covers/${course.cover}"
+                      src="${API_ORIGIN}/courses/covers/${course.cover}"
                       alt="${course.name}"
                       class="rounded-b-2xl w-[299px] h-[168.188px]"
                   />
@@ -311,7 +312,7 @@ const getAndShowPresaleCourses = async function () {
 const getAndShowArticlesBox = async function () {
    const containerArticleBox = document.querySelector('#containerArticleBox');
    containerArticleBox.innerHTML = '';
-   const res = await fetch('http://localhost:4000/v1/articles', {
+   const res = await fetch(`${API_ORIGIN}/v1/articles`, {
       method: 'GET',
    });
    const articleData = await res.json();
@@ -326,7 +327,7 @@ const getAndShowArticlesBox = async function () {
          <div class="bg-white rounded-lg overflow-hidden flex flex-col justify-between h-full">
                <a href="blog.html?name=${encodeURIComponent(article.shortName)}">
                    <div class="relative w-full h-[168px]">
-                       <img src="http://localhost:4000/courses/covers/${article.cover}" class="w-full h-full" alt="${article.title}" />
+                       <img src="${API_ORIGIN}/courses/covers/${article.cover}" class="w-full h-full" alt="${article.title}" />
                        <div class="absolute top-0 right-0 w-full blogGradient h-full"></div>
                    </div>
                </a>
@@ -365,7 +366,7 @@ const getAndShowArticlesBox = async function () {
 const getAndShowMenuAndSubMenu = async function () {
    const containerMenu = document.querySelector('#containerMenu');
 
-   const res = await fetch('http://localhost:4000/v1/menus', {
+   const res = await fetch(`${API_ORIGIN}/v1/menus`, {
       method: 'GET',
    });
    const menuDatas = await res.json();
@@ -407,7 +408,7 @@ const getAndShowCoursesFromCategory = async function () {
    const containerCategoryCoursesGrid = document.querySelector('#containerCategoryCoursesGrid');
    containerCategoryCoursesGrid.innerHTML = '';
 
-   const res = await fetch(`http://localhost:4000/v1/courses/category/${encodeURIComponent(categoryName)}`, {
+   const res = await fetch(`${API_ORIGIN}/v1/courses/category/${encodeURIComponent(categoryName)}`, {
       method: 'GET',
    });
    const categoryCourses = await res.json();
@@ -429,7 +430,7 @@ const createHtmlTemplate = function (showType, parrent, course, cleanParrent) {
                    <a href="course.html?name=${encodeURIComponent(course.shortName)}" class="block w-full">
                        <div class="w-full">
                            <img
-                               src="http://localhost:4000/courses/covers/${course.cover}"
+                               src="${API_ORIGIN}/courses/covers/${course.cover}"
                                alt="${course.name}"
                                class="rounded-b-2xl w-[299px] h-[168.188px]"
                            />
@@ -501,7 +502,7 @@ const createHtmlTemplate = function (showType, parrent, course, cleanParrent) {
                   <section class="flex rounded-lg overflow-hidden items-center gap-x-5 bg-white pl-5">
                      <div>
                         <a href="course.html?name=${encodeURIComponent(course.shortName)}">
-                              <img src="http://localhost:4000/courses/covers/${
+                              <img src="${API_ORIGIN}/courses/covers/${
                                  course.cover
                               }" alt="" class="h-[220.19px] w-[394px]" />
                         </a>
@@ -605,7 +606,7 @@ const getCourseDetails = async function () {
    const accardionSessionsCourseContainer = document.querySelector('.accardionSessionsCourseContainer');
    const containerComments = document.querySelector('.containerComments');
 
-   const res = await fetch(`http://localhost:4000/v1/courses/${courseShortName}`, {
+   const res = await fetch(`${API_ORIGIN}/v1/courses/${courseShortName}`, {
       method: 'GET',
       headers: {
          Authorization: getToken('user'),
@@ -662,7 +663,7 @@ const getCourseDetails = async function () {
                'success',
                async result => {
                   if (result) {
-                     const res = await fetch(`http://localhost:4000/v1/courses/${courseData._id}/register`, {
+                     const res = await fetch(`${API_ORIGIN}/v1/courses/${courseData._id}/register`, {
                         method: 'POST',
                         headers: {
                            Authorization: `Bearer ${getToken()}`,
@@ -705,7 +706,7 @@ const getCourseDetails = async function () {
                                  content: 'input',
                                  buttons: 'اعمال تخفیف',
                               }).then(code => {
-                                 fetch(`http://localhost:4000/v1/offs/${code}`, {
+                                 fetch(`${API_ORIGIN}/v1/offs/${code}`, {
                                     method: 'POST',
                                     headers: {
                                        Authorization: `Bearer ${getToken()}`,
@@ -716,7 +717,7 @@ const getCourseDetails = async function () {
                                     .then(res => res.json())
                                     .then(async data => {
                                        const res = await fetch(
-                                          `http://localhost:4000/v1/courses/${courseData._id}/register`,
+                                          `${API_ORIGIN}/v1/courses/${courseData._id}/register`,
                                           {
                                              method: 'POST',
                                              headers: {
@@ -744,7 +745,7 @@ const getCourseDetails = async function () {
                               });
                            } else {
                               const res = await fetch(
-                                 `http://localhost:4000/v1/courses/${courseData._id}/register`,
+                                 `${API_ORIGIN}/v1/courses/${courseData._id}/register`,
                                  {
                                     method: 'POST',
                                     headers: {
@@ -780,7 +781,7 @@ const getCourseDetails = async function () {
    }
 
    courseDetailsBoxCourseTime.innerHTML = resultCalcCourseTime;
-   courseVideo.setAttribute('poster', `http://localhost:4000/courses/covers/${courseData.cover}`);
+   courseVideo.setAttribute('poster', `${API_ORIGIN}/courses/covers/${courseData.cover}`);
    courseCommentCount.insertAdjacentHTML('beforeend', `${courseData.comments.length} دیدگاه`);
    courseStudentCount.innerHTML = courseData.courseStudentsCount;
 
@@ -929,7 +930,7 @@ const getAndShowRelatedCourse = async function () {
    const containerRelatedCourses = document.querySelector('.containerRelatedCourses');
    const shortName = getUrlParam('name');
 
-   const res = await fetch(`http://localhost:4000/v1/courses`, {
+   const res = await fetch(`${API_ORIGIN}/v1/courses`, {
       method: 'GET',
    });
    const data = await res.json();
@@ -941,7 +942,7 @@ const getAndShowRelatedCourse = async function () {
       <li>
           <a href="course.html?name=${course.shortName}" class="flex items-center gap-x-2">
               <div>
-                  <img src="http://localhost:4000/courses/covers/${course.cover}" class="w-24 rounded-md" alt="" />
+                  <img src="${API_ORIGIN}/courses/covers/${course.cover}" class="w-24 rounded-md" alt="" />
               </div>
               <div>
                   <span class="text-[13px] font-semibold"> ${course.name} </span>
@@ -962,14 +963,14 @@ const getSessionInfo = async function () {
    const numberEpisode = document.querySelector('.numberEpisode');
    const episodeTitle = document.querySelector('.episodeTitle');
    //todo for right section || Episode Name api 4/12 ---------------------------------------------
-   const res = await fetch(`http://localhost:4000/v1/courses/${courseShortName}/${episodeID}`, {
+   const res = await fetch(`${API_ORIGIN}/v1/courses/${courseShortName}/${episodeID}`, {
       method: 'GET',
       Authorization: `Bearer ${getToken()}`,
    });
    const episodeData = await res.json();
    //todo
    //todo for course Name section || left section 8/12 api ---------------------------------------------
-   const courseReq = await fetch(`http://localhost:4000/v1/courses/${getUrlParam('name')}`, {
+   const courseReq = await fetch(`${API_ORIGIN}/v1/courses/${getUrlParam('name')}`, {
       method: 'GET',
    });
    const courseData = await courseReq.json();
@@ -977,7 +978,7 @@ const getSessionInfo = async function () {
    numberEpisode.innerHTML = getUrlParam('number');
    episodeTitle.innerHTML = episodeData.session.title;
    episodeCourseName.innerHTML = courseData.name;
-   episodeVideo.src = `http://localhost:4000/v1/courses/covers/${episodeData.session.video}`;
+   episodeVideo.src = `${API_ORIGIN}/v1/courses/covers/${episodeData.session.video}`;
    // episodeVideo.poster = courseData.cover;
    //
    episodeData.sessions.forEach((item, i) => {
@@ -1020,7 +1021,7 @@ const submitContactUs = async function () {
       body: contactTextField.value.trim(),
    };
 
-   const res = await fetch(`http://localhost:4000/v1/contact`, {
+   const res = await fetch(`${API_ORIGIN}/v1/contact`, {
       method: 'POST',
       headers: {
          'Content-Type': 'application/json',
@@ -1050,7 +1051,7 @@ const newsLetter = async function () {
       email: joinToNewsLetterInput.value.trim(),
    };
 
-   const res = await fetch('http://localhost:4000/v1/newsletters', {
+   const res = await fetch(`${API_ORIGIN}/v1/newsletters`, {
       method: 'POST',
       headers: {
          'Content-Type': 'application/json',
@@ -1069,7 +1070,7 @@ const globalSearch = async function () {
    const searchCoursesSection = document.querySelector('#searchCoursesSection');
    const searchArticlesSection = document.querySelector('#searchArticlesSection');
 
-   const res = await fetch(`http://localhost:4000/v1/search/${searchValue}`, {
+   const res = await fetch(`${API_ORIGIN}/v1/search/${searchValue}`, {
       method: 'GET',
    });
    const searchData = await res.json();
@@ -1084,7 +1085,7 @@ const globalSearch = async function () {
           <a href="course.html?name=${course.shortName}" class="block w-full">
               <div class="w-full">
                   <img
-                      src="http://localhost:4000/courses/covers/${course.cover}"
+                      src="${API_ORIGIN}/courses/covers/${course.cover}"
                       alt="${course.name}"
                       class="rounded-b-2xl w-[299px] h-[168.188px] select-none"
                   />
@@ -1146,7 +1147,7 @@ const globalSearch = async function () {
          <div class="bg-white rounded-lg overflow-hidden flex flex-col justify-between h-full">
                <a href="blog.html?name=${encodeURIComponent(article.shortName)}">
                    <div class="relative w-full h-[168px]">
-                       <img src="http://localhost:4000/courses/covers/${
+                       <img src="${API_ORIGIN}/courses/covers/${
                           article.cover
                        }" class="w-full h-full" alt="${article.title}" />
                        <div class="absolute top-0 right-0 w-full blogGradient h-full"></div>
@@ -1210,7 +1211,7 @@ const commentCourse = async function () {
    };
    console.log(JSON.stringify(commentBody));
 
-   const res = await fetch(`http://localhost:4000/v1/comments`, {
+   const res = await fetch(`${API_ORIGIN}/v1/comments`, {
       method: 'POST',
       headers: {
          Authorization: `Bearer ${getToken()}`,
@@ -1258,7 +1259,7 @@ const paginateItems = function (array, itemsPerPage, paginateParrentEl, currentP
 };
 
 const getAndShowAllCourses = async function () {
-   const res = await fetch('http://localhost:4000/v1/courses', {
+   const res = await fetch(`${API_ORIGIN}/v1/courses`, {
       method: 'GET',
    });
    const data = await res.json();
@@ -1267,7 +1268,7 @@ const getAndShowAllCourses = async function () {
 };
 
 const getAndShowAllArticles = async function () {
-   const res = await fetch('http://localhost:4000/v1/articles', {
+   const res = await fetch(`${API_ORIGIN}/v1/articles`, {
       method: 'GET',
    });
    const data = await res.json();
@@ -1276,7 +1277,7 @@ const getAndShowAllArticles = async function () {
 };
 
 const getAndShowAllDataIndex = async function () {
-   const res = await fetch('http://localhost:4000/v1/infos/index', {
+   const res = await fetch(`${API_ORIGIN}/v1/infos/index`, {
       method: 'GET',
    });
    const dataIndexPage = await res.json();

@@ -1,10 +1,14 @@
+const path = require('node:path');
+
+const prelineDist = path.dirname(require.resolve('preline/dist/preline.js'));
+
 /** @type {import('tailwindcss').Config} */
 
 module.exports = {
    content: [
       './*.html',
       './js/*.js',
-      './node_modules/preline/dist/*.js',
+      path.join(prelineDist, '*.js').split(path.sep).join('/'),
       './js/funcs/*.js',
       './panel/**/*.html',
       './js/panel/*.js',

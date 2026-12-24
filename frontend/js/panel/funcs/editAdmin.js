@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '../../config.js';
 import { getToken, sweetAlert } from '../../funcs/utils.js';
 
 const editAdmin = async function () {
@@ -15,7 +16,7 @@ const editAdmin = async function () {
       password: passwordInputElem.value.trim(),
    };
 
-   const res = await fetch('http://localhost:4000/v1/users', {
+   const res = await fetch(`${API_ORIGIN}/v1/users`, {
       method: 'PUT',
       headers: {
          Authorization: `Bearer ${getToken()}`,

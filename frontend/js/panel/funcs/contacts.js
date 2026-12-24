@@ -1,9 +1,10 @@
+import { API_ORIGIN } from '../../config.js';
 import { getToken, sweetAlert } from '../../funcs/utils.js';
 
 const getAndShowAllContacts = async function () {
    const contactsListWrapper = document.querySelector('.table tbody');
    contactsListWrapper.innerHTML = '';
-   const res = await fetch(`http://localhost:4000/v1/contact`, {
+   const res = await fetch(`${API_ORIGIN}/v1/contact`, {
       method: 'GET',
    });
    const contacts = await res.json();
@@ -59,7 +60,7 @@ const replyToTheUser = function (userEmail) {
             email: userEmail,
             answer: inputResult,
          };
-         const res = await fetch('http://localhost:4000/v1/contact/answer', {
+         const res = await fetch(`${API_ORIGIN}/v1/contact/answer`, {
             method: 'POST',
             headers: {
                'Content-Type': 'application/json',
@@ -96,7 +97,7 @@ const deleteUserMessage = async function (messageID) {
       dangerMode: true,
    }).then(async result => {
       if (result) {
-         const res = await fetch(`http://localhost:4000/v1/contact/${messageID}`, {
+         const res = await fetch(`${API_ORIGIN}/v1/contact/${messageID}`, {
             method: 'DELETE',
             headers: {
                Authorization: `Bearer ${getToken()}`,

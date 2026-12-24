@@ -1,3 +1,4 @@
+import { API_ORIGIN } from './config.js';
 import { getUrlParam } from './funcs/utils.js';
 
 const title = document.querySelector('#articleTitle');
@@ -9,7 +10,7 @@ const showArticle = async function () {
       return;
    }
 
-   const response = await fetch(`http://localhost:4000/v1/articles/${encodeURIComponent(name)}`);
+   const response = await fetch(`${API_ORIGIN}/v1/articles/${encodeURIComponent(name)}`);
    if (!response.ok) {
       title.textContent = 'این مقاله در دسترس نیست.';
       return;
@@ -22,7 +23,7 @@ const showArticle = async function () {
       [article.creator?.name, article.createdAt?.slice(0, 10)].filter(Boolean).join(' · ');
    const cover = document.querySelector('#articleCover');
    if (article.cover) {
-      cover.src = `http://localhost:4000/courses/covers/${encodeURIComponent(article.cover)}`;
+      cover.src = `${API_ORIGIN}/courses/covers/${encodeURIComponent(article.cover)}`;
       cover.alt = article.title;
       cover.hidden = false;
    }

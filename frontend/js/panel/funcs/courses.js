@@ -1,9 +1,10 @@
+import { API_ORIGIN } from '../../config.js';
 import { getToken } from '../../funcs/utils.js';
 
 const courseTablePanel = document.querySelector('.home-content-products-table tbody');
 
 const getAllCourses = async function () {
-   const res = await fetch('http://localhost:4000/v1/courses', {
+   const res = await fetch(`${API_ORIGIN}/v1/courses`, {
       method: 'GET',
    });
    let courses = await res.json();
@@ -77,7 +78,7 @@ const removeCourses = function (courses) {
             if (value) {
                const courseID = courses[i]._id;
 
-               fetch(`http://localhost:4000/v1/courses/${courseID}`, {
+               fetch(`${API_ORIGIN}/v1/courses/${courseID}`, {
                   method: 'DELETE',
                   headers: {
                      Authorization: `Bearer ${getToken()}`,
