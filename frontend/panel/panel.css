@@ -1,0 +1,206 @@
+#admin-sidebar {
+    position: fixed;
+    inset-block: 0;
+    right: 0;
+    z-index: 20;
+    overflow: auto;
+    background: #17203f;
+}
+
+.admin-sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 65px;
+    padding: 8px 22px;
+    border-bottom: 1px solid #676b7c;
+}
+
+.admin-sidebar-logo img {
+    width: 65px;
+}
+
+#admin-sidebar button {
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+}
+
+.admin-sidebar-toggle {
+    color: #fff;
+    font-size: 19px;
+}
+
+#admin-navigation {
+    margin-top: 36px;
+}
+
+#admin-navigation ul {
+    list-style: none;
+    padding: 0;
+}
+
+#admin-navigation a,
+#admin-navigation button {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 14px 22px;
+    color: #a0a5b6;
+    font-size: 13px;
+    text-align: start;
+    text-decoration: none;
+}
+
+#admin-navigation a:hover,
+#admin-navigation button:hover,
+#admin-navigation [aria-current] {
+    color: #fff;
+    background: linear-gradient(90deg, #353c50, transparent);
+}
+
+#admin-navigation [aria-current]::after {
+    position: absolute;
+    inset-block: 0;
+    left: 0;
+    width: 5px;
+    background: #4869ff;
+    content: "";
+}
+
+#admin-sidebar :focus-visible {
+    outline: 2px solid #8da3ff;
+    outline-offset: -2px;
+}
+
+#admin-navigation i,
+#admin-navigation svg {
+    display: none;
+}
+
+.admin-sidebar-collapsed #admin-sidebar {
+    width: 56px;
+}
+
+.admin-sidebar-collapsed #home {
+    width: calc(100% - 56px);
+}
+
+.admin-sidebar-collapsed .admin-sidebar-logo,
+.admin-sidebar-collapsed #admin-navigation span {
+    display: none;
+}
+
+.admin-sidebar-collapsed .admin-sidebar-header {
+    justify-content: center;
+    padding-inline: 8px;
+}
+
+.admin-sidebar-collapsed #admin-navigation a,
+.admin-sidebar-collapsed #admin-navigation button {
+    padding-inline: 8px;
+    text-align: center;
+}
+
+.admin-sidebar-collapsed #admin-navigation i,
+.admin-sidebar-collapsed #admin-navigation svg {
+    display: inline-block;
+}
+
+@media (max-width: 760px) {
+    body:not(.admin-sidebar-collapsed) #admin-sidebar {
+        width: min(230px, 85vw);
+    }
+
+    #home {
+        width: calc(100% - 56px);
+    }
+}
+
+.admin-edit-dialog {
+    inset: 0;
+    box-sizing: border-box;
+    inline-size: min(590px, calc(100% - 32px));
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    overflow: auto;
+    padding: clamp(12px, 3vw, 24px);
+    background: #fff;
+    border: 0;
+    border-radius: 12px;
+    overflow-wrap: anywhere;
+}
+
+.admin-edit-dialog::backdrop {
+    background: rgb(15 23 42 / 55%);
+}
+
+.admin-edit-fields {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin-block: 16px;
+}
+
+.admin-edit-field {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+}
+
+.admin-edit-dialog form,
+.admin-edit-field,
+.admin-edit-fields :is(.form-control, .form-select, .ck-editor, .ck-toolbar, .ck-toolbar__items) {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+}
+
+.admin-edit-fields :is(.form-control, .form-select, .ck-editor) {
+    inline-size: 100%;
+}
+
+.admin-edit-dialog .form-control:focus-visible,
+.admin-edit-dialog .form-select:focus-visible,
+.admin-edit-dialog button:focus-visible {
+    outline: 2px solid #4869ff;
+    outline-offset: 2px;
+}
+
+.admin-edit-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.admin-edit-error {
+    color: #b91c1c;
+    margin-block: 8px;
+}
+
+.admin-edit-dialog .ck-editor__editable {
+    min-height: 120px;
+}
+
+.admin-edit-dialog .ck-content :is(figure, img, iframe, table) {
+    max-inline-size: 100%;
+}
+
+.admin-edit-dialog .ck-content table {
+    table-layout: fixed;
+}
+
+.admin-edit-dialog .ck-content pre {
+    white-space: pre-wrap;
+}
+
+.admin-edit-dialog > .ck.admin-edit-floating-controls {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+}
+
+.admin-edit-floating-controls .ck-balloon-panel {
+    translate: var(--editor-scroll-x, 0px) var(--editor-scroll-y, 0px);
+}

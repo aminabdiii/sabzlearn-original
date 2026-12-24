@@ -4,6 +4,8 @@ const path = require("path");
 const courseModel = require("../../models/course");
 const sessionModel = require("../../models/session");
 const commentModel = require("../../models/comment");
+const { updateWithMedia } = require("../../util/editMedia");
+const { updateSessionValidator } = require("../../validators/v1/course");
 const categoryModel = require("../../models/category");
 const courseUserModel = require("../../models/course-user");
 
@@ -52,83 +54,21 @@ exports.create = async (req, res, next) => {
 
 exports.update = async (req, res, next) => {
   try {
-    const updatedCategory = await categoryModel.findOneAndUpdate(
-      { _id: req.params.id },
-      { name: req.body.name, title: req.body.title },
-      { new: true }
-    );
-    if (!updatedCategory) {
-      return res.status(404).json({ message: "Category Not Found!" });
-    }
-    return res.json(updatedCategory);
-  } catch (error) {
-    next(error);
-  }
-};
-
-exports.update = async (req, res, next) => {
-  try {
-    const cover = req.file;
-    await courseModel.updateValidation({ ...req.body, cover }).catch((err) => {
-      err.statusCode = 400;
-      throw err;
+    const { id } = req.params;
+    const { cover, ...fields } = await courseModel.updateValidation({
+      ...req.body, id, cover: req.file,
+    }).catch(error => {
+      error.statusCode = 400;
+      throw error;
     });
 
-    const {
-      name,
-      description,
-      shortName,
-      categoryID,
-      price,
-      support,
-      status,
-      discount,
-      isComplete,
-    } = req.body;
-
-    const oldCourse = await courseModel.findOneAndUpdate(
-      { _id: req.params.id },
-      {
-        name,
-        description,
-        shortName,
-        creator: req.user._id,
-        categoryID,
-        price,
-        isComplete,
-        support,
-        status,
-        cover:
-          Boolean(req.file?.filename) === true ? req.file.filename : undefined,
-        discount: Boolean(discount) === true ? discount : 0,
-      }
+    const { name, description, shortName, categoryID, price, support, status, discount, isComplete } = fields;
+    const updated = await updateWithMedia(
+      courseModel, id, { name, description, shortName, categoryID, price, support, status, discount, isComplete },
+      "cover", cover
     );
-    if (!oldCourse) {
-      return res.status(404).json({ message: "Course Not Update!" });
-    }
-    const newCourse = await courseModel
-      .findById(oldCourse._id)
-      .populate("creator", "-password");
-
-    if (oldCourse.cover !== newCourse.cover) {
-      const imgPath = path.join(
-        __dirname,
-        "..",
-        "..",
-        "public",
-        "courses",
-        "covers",
-        oldCourse.cover
-      );
-
-      fs.unlink(imgPath, async (err) => {
-        if (err) {
-          console.log(err);
-        }
-      });
-    }
-
-    return res.status(200).json(newCourse);
+    if (!updated) return res.status(404).json({ message: "Course Not Found!" });
+    return res.json(await updated.populate("creator", "-password"));
   } catch (error) {
     next(error);
   }
@@ -277,6 +217,28 @@ exports.createSession = async (req, res, next) => {
     });
 
     return res.status(201).json(session);
+  } catch (error) {
+    next(error);
+  }
+};
+
+exports.updateSession = async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    const { title, time, free, id: course, video } = await updateSessionValidator.validate({
+      ...req.body, sessionID: id, id: req.body.course, video: req.file,
+    }, { abortEarly: false }).catch(error => {
+      error.statusCode = 400;
+      throw error;
+    });
+
+    if (!(await courseModel.exists({ _id: course }))) {
+      return res.status(404).json({ message: "Course Not Found!" });
+    }
+
+    const session = await updateWithMedia(sessionModel, id, { title, time, free, course }, "video", video);
+    if (!session) return res.status(404).json({ message: "Session Not Found!" });
+    return res.json(session);
   } catch (error) {
     next(error);
   }

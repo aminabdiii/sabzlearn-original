@@ -1,20 +1,8 @@
-let menuBtn = document.querySelector(".sidebar-menu-btn");
 let tbodyElement = document.querySelector("tbody");
 let homeContentProducts = document.querySelector(".home-content-products");
 let homeContent = document.querySelector("#home-content .container");
 let searchBarInput = document.querySelector(".search-bar");
-let body = document.body;
 let productsArray = [];
-
-menuBtn.addEventListener("click", function () {
-  if (body.className !== "active-sidebar") {
-    body.classList.add("active-sidebar");
-    body.classList.remove("notactive-sidebar");
-  } else {
-    body.classList.add("notactive-sidebar");
-    body.classList.remove("active-sidebar");
-  }
-});
 
 function getDataFromDataBase() {
   let products = JSON.parse(localStorage.getItem("products"));

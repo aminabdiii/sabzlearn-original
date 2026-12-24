@@ -1,5 +1,6 @@
 import { API_ORIGIN } from '../../config.js';
 import { getToken, sweetAlert } from '../../funcs/utils.js';
+import { bindEditButton, escapeText, getEditOptions } from './editDialog.js';
 
 let freeOrNotFree = 1;
 let courseID = undefined;
@@ -22,13 +23,13 @@ const getAndShowAllCourseSession = async function () {
          `
          <tr>
             <td>${index + 1}</td>
-            <td>${session.title}</td>
-            <td>${session.course.name}</td>
+            <td>${escapeText(session.title)}</td>
+            <td>${escapeText(session.course?.name)}</td>
             <td>${session.createdAt.slice(0, 10).replaceAll('-', '/')}</td>
             <td>${session.free ? 'رایگان' : 'غیر رایگان'}</td>
-            <td >${session.time}</td>
+            <td >${escapeText(session.time)}</td>
             <td>
-               <button type="button" class="btn btn-primary edit-btn">ویرایش</button>
+               <button type="button" class="btn btn-primary edit-btn" data-edit>ویرایش</button>
             </td>
             <td>
                <button type="button" class="btn btn-danger delete-btn" onclick="deleteSession('${
@@ -38,6 +39,21 @@ const getAndShowAllCourseSession = async function () {
          </tr>
          `
       );
+      bindEditButton(courseSessionsList.lastElementChild, async () => ({
+         title: 'ویرایش جلسه',
+         path: `courses/sessions/${session._id}`,
+         multipart: true,
+         refresh: getAndShowAllCourseSession,
+         fields: [
+            { name: 'title', label: 'عنوان جلسه', value: session.title, required: '' },
+            { name: 'course', label: 'دوره', value: session.course?._id, required: '',
+               options: await getEditOptions('courses', 'name') },
+            { name: 'time', label: 'مدت جلسه', value: session.time, type: 'number', min: 0, required: '' },
+            { name: 'free', label: 'نوع دسترسی', value: session.free, required: '',
+               options: [[0, 'غیررایگان'], [1, 'رایگان']] },
+            { name: 'video', label: 'ویدیوی جایگزین (اختیاری)', type: 'file', accept: 'video/mp4,video/webm,video/mpeg' },
+         ],
+      }));
    });
 };
 

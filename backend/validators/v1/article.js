@@ -30,3 +30,10 @@ exports.articleValidator = yup.object().shape({
     .required("شناسه دسته بندی مقاله الزامی است")
     .matches(/^[0-9a-fA-F]{24}$/, "شناسه دسته بندی نامعتبر است"),
 });
+
+
+exports.updateArticleValidator = exports.articleValidator.shape({
+  id: yup.string().required().matches(/^[0-9a-fA-F]{24}$/),
+  cover: exports.articleValidator.fields.cover.default(undefined),
+  publish: yup.number().oneOf([0, 1]).required(),
+});

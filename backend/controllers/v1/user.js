@@ -58,11 +58,13 @@ exports.editUser = async (req, res, next) => {
         phone,
         role,
       },
-      { new: true }
-    );
+      { new: true, runValidators: true }
+    ).select("-password");
 
+    if (!updatedUser) return res.status(404).json({ message: "User Not Found!" });
     return res.json({ user: updatedUser });
   } catch (error) {
+    if (error.code === 11000) return res.status(409).json({ message: "اطلاعات کاربر تکراری است." });
     next(error);
   }
 };

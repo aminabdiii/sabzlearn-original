@@ -1,19 +1,7 @@
-let menuBtn = document.querySelector(".sidebar-menu-btn");
 let tBodyTable = document.querySelector("tbody");
 let homeContent = document.querySelector("#home-content .container");
 let latsetUser = document.querySelector(".home-content-latset-users");
-let body = document.body;
 let userArray = [];
-menuBtn.addEventListener("click", function () {
-  if (body.className !== "active-sidebar") {
-    body.classList.add("active-sidebar");
-    body.classList.remove("notactive-sidebar");
-  } else {
-    body.classList.add("notactive-sidebar");
-    body.classList.remove("active-sidebar");
-  }
-});
-
 function getDataFromDataBase() {
   let datas = JSON.parse(localStorage.getItem("users"));
   if (datas !== null) {

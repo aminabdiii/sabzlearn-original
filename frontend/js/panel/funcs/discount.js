@@ -1,5 +1,6 @@
 import { API_ORIGIN } from '../../config.js';
 import { getToken, sweetAlert } from '../../funcs/utils.js';
+import { bindEditButton, escapeText, getEditOptions } from './editDialog.js';
 
 const getAndShowAllDiscount = async function () {
    const listDiscountInfosWrapper = document.querySelector('.table tbody');
@@ -10,6 +11,8 @@ const getAndShowAllDiscount = async function () {
          Authorization: `Bearer ${getToken()}`,
       },
    });
+   if (res.status === 404) return;
+   if (!res.ok) throw new Error('کدهای تخفیف بارگذاری نشدند.');
    const discounts = await res.json();
 
    discounts.forEach((discount, index) => {
@@ -18,14 +21,14 @@ const getAndShowAllDiscount = async function () {
          `
          <tr>
             <td>${index + 1}</td>
-            <td>${discount.code}</td>
-            <td>${discount.creator}</td>
-            <td>${discount.percent}</td>
+            <td>${escapeText(discount.code)}</td>
+            <td>${escapeText(discount.creator)}</td>
+            <td>${escapeText(discount.percent)}</td>
             <td>${discount.max}</td>
             <td>${discount.uses}</td>
             <td>${discount.createdAt.slice(0, 10)}</td>
             <td>
-               <button type="button" class="btn btn-primary edit-btn">پاسخ</button>
+               <button type="button" class="btn btn-primary edit-btn" data-edit>ویرایش</button>
             </td>
             <td>
                <button type="button" onclick="removeDiscountCode('${discount._id}')"
@@ -34,6 +37,20 @@ const getAndShowAllDiscount = async function () {
          </tr>
          `
       );
+      bindEditButton(listDiscountInfosWrapper.lastElementChild, async () => ({
+         title: 'ویرایش کد تخفیف',
+         path: `offs/${discount._id}`,
+         refresh: getAndShowAllDiscount,
+         fields: [
+            { name: 'code', label: 'کد تخفیف', value: discount.code, required: '' },
+            { name: 'course', label: 'دوره', value: discount.course, required: '',
+               options: await getEditOptions('courses', 'name', course => course.price > 0 || course._id === discount.course) },
+            { name: 'percent', label: 'درصد تخفیف', value: discount.percent,
+               type: 'number', min: 0, max: 100, step: 'any', required: '' },
+            { name: 'max', label: 'حداکثر دفعات استفاده', value: discount.max,
+               type: 'number', min: Math.max(1, discount.uses), required: '' },
+         ],
+      }));
    });
 };
 

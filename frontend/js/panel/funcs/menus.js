@@ -1,5 +1,6 @@
 import { API_ORIGIN } from '../../config.js';
 import { getToken, sweetAlert } from './../../funcs/utils.js';
+import { bindEditButton, escapeText } from './editDialog.js';
 
 let parentMenuID = undefined;
 
@@ -18,11 +19,11 @@ const getAndShowAllMenus = async function () {
          `
          <tr data-id="${menu._id}">
             <td>${index + 1}</td>
-            <td>${menu.title}</td>
-            <td><a href="#">${menu.href}</a></td>
-            <td>${menu.parent ? menu.parent.title : '---'} </td>
+            <td>${escapeText(menu.title)}</td>
+            <td><a href="#">${escapeText(menu.href)}</a></td>
+            <td>${escapeText(menu.parent?.title ?? '---')} </td>
             <td>
-               <button type="button" class="btn btn-primary edit-btn">ویرایش</button>
+               <button type="button" class="btn btn-primary edit-btn" data-edit>ویرایش</button>
             </td>
             <td>
                <button type="button" class="btn btn-danger delete-btn" data-delete-btn="${
@@ -32,6 +33,18 @@ const getAndShowAllMenus = async function () {
          </tr>
          `
       );
+      bindEditButton(containerMenus.lastElementChild, () => ({
+         title: 'ویرایش منو',
+         path: `menus/${menu._id}`,
+         refresh: getAndShowAllMenus,
+         fields: [
+            { name: 'title', label: 'عنوان منو', value: menu.title, required: '' },
+            { name: 'href', label: 'لینک منو', value: menu.href, required: '' },
+            { name: 'parent', label: 'منوی والد', value: menu.parent?._id,
+               options: [['', 'بدون والد'], ...data.filter(item => item._id !== menu._id)
+                  .map(item => [item._id, item.title])] },
+         ],
+      }));
    });
 };
 

@@ -38,8 +38,9 @@ const createCourseValidator = yup.object().shape({
 
 
 const updateCourseValidator = yup.object().shape({
-  name: yup.string(),
-  description: yup.string(),
+  id: yup.string().required().matches(/^[0-9a-fA-F]{24}$/),
+  name: yup.string().trim().min(1),
+  description: yup.string().trim().min(1),
   cover: yup.object().shape({
     size: yup
       .number()
@@ -50,11 +51,12 @@ const updateCourseValidator = yup.object().shape({
         ["image/jpeg", "image/jpg", "image/png", "image/webp"],
         "فرمت تصویر باید JPEG یا PNG یا WebP باشد"
       )
-      ,
-  }),
+      .required(),
+  }).default(undefined),
 
   support: yup.string(),
-  shortName: yup.string(),
+  shortName: yup.string().trim().min(1),
+  isComplete: yup.number().oneOf([0, 1]),
   price: yup.number().min(0),
   status: yup
     .string()
@@ -70,10 +72,6 @@ const updateCourseValidator = yup.object().shape({
     .string()
     .matches(/^[0-9a-fA-F]{24}$/, "شناسه دسته‌بندی معتبر نیست"),
 });
-
-
-
-
 
 const getOneValidator = yup.object().shape({
   params: yup.object().shape({
@@ -107,6 +105,14 @@ const createSessionValidator = yup.object().shape({
       if (!value) return true;
       return ["video/mp4", "video/webm", "video/mpeg"].includes(value.mimetype);
     }),
+});
+
+const updateSessionValidator = createSessionValidator.shape({
+  sessionID: yup.string().required().matches(/^[0-9a-fA-F]{24}$/),
+  title: yup.string().trim().required("عنوان جلسه الزامی است"),
+  time: yup.number().min(0).required("زمان جلسه الزامی است"),
+  free: yup.number().oneOf([0, 1]).required(),
+  video: createSessionValidator.fields.video.notRequired(),
 });
 
 const registerValidator = yup.object().shape({
@@ -155,6 +161,7 @@ module.exports = {
   updateCourseValidator,
   getOneValidator,
   createSessionValidator,
+  updateSessionValidator,
   registerValidator,
   getCategoryCoursesValidator,
   removeCourseValidator,

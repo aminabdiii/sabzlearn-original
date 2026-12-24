@@ -42,6 +42,48 @@ exports.create = async (req, res, next) => {
   }
 };
 
+exports.update = async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    const { title, href, parent } = await menuModel.createValidation({
+      ...req.body, parent: req.body.parent === "" ? null : req.body.parent,
+    }).catch(error => {
+      error.statusCode = 400;
+      throw error;
+    });
+    await menuModel.removeValidation(req.params).catch(error => {
+      error.statusCode = 400;
+      throw error;
+    });
+
+    const menu = await menuModel.findById(id).lean();
+    if (!menu) return res.status(404).json({ message: "Menu Not Found!" });
+
+    const fields = { title, href };
+    if (parent !== undefined && parent !== (menu.parent?.toString() ?? null)) {
+      const visited = new Set([id.toLowerCase()]);
+      let ancestorID = parent;
+      while (ancestorID) {
+        if (visited.has(ancestorID.toLowerCase())) {
+          return res.status(400).json({ message: "والد منو نمی‌تواند خود منو یا یکی از زیرمنوهای آن باشد." });
+        }
+
+        visited.add(ancestorID.toLowerCase());
+        const ancestor = await menuModel.findById(ancestorID).select("parent").lean();
+        if (!ancestor) return res.status(400).json({ message: "منوی والد پیدا نشد." });
+        ancestorID = ancestor.parent?.toString();
+      }
+      fields.parent = parent;
+    }
+
+    const updatedMenu = await menuModel.findByIdAndUpdate(id, fields, { new: true, runValidators: true });
+    if (!updatedMenu) return res.status(404).json({ message: "Menu Not Found!" });
+    return res.json(updatedMenu);
+  } catch (error) {
+    next(error);
+  }
+};
+
 exports.getAllTopbarLinks = async (req, res, next) => {
   try {
     const menus = await menuModel.find().lean();
