@@ -63,3 +63,11 @@ graphify query "courses routes controllers" --budget 1200
 ```
 
 Rerun extraction after source changes and rerun clustering to refresh the report. The structural index runs locally without an API key. The commands write `graphify-out/graph.json` and `graphify-out/GRAPH_REPORT.md`. The output is Git-ignored, and [`.graphifyignore`](.graphifyignore) filters vendor files, generated assets, and local media from the scan.
+
+## About the developer
+
+[Amin Abdi](https://aminabdi.vercel.app) · Software Engineer
+
+I built the course pages and admin panel with JavaScript and Tailwind CSS, backed by an Express API and MongoDB.
+
+[GitHub](https://github.com/aminabdiii) · [LinkedIn](https://www.linkedin.com/in/amin-abdi-340273349/) · [Telegram](https://t.me/AminAP9) · [Instagram](https://www.instagram.com/aminap27_/) · [Email](mailto:aminabdiii2006@gmail.com) · [Contact](https://aminabdi.vercel.app#contact)
